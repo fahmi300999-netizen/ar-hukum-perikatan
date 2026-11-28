@@ -4,39 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>AR Hukum Perikatan & Perjanjian</title>
-  <!-- Library A-Frame & AR.js -->
+  <!-- Library A-Frame & AR.js Resmi via jsDelivr -->
   <script src="https://aframe.io"></script>
-  <script src="https://githack.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
+    * { box-sizing: border-box; }
     body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    /* Header Atas */
+    
     #header {
       position: fixed; top: 0; left: 0; right: 0;
-      background: rgba(15, 23, 42, 0.88); color: #fff;
-      padding: 12px 16px; text-align: center; z-index: 10;
+      background: rgba(15, 23, 42, 0.92); color: #fff;
+      padding: 12px 16px; text-align: center; z-index: 9999;
       border-bottom: 2px solid #38bdf8;
     }
-    #header h1 { margin: 0; font-size: 15px; font-weight: 600; }
-    #header p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+    #header h1 { margin: 0; font-size: 14px; font-weight: 600; }
+    #header p { margin: 4px 0 0; font-size: 11.5px; color: #cbd5e1; }
 
-    /* Navigasi Scene Bawah */
     #nav-bar {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 8px; z-index: 10;
-      background: rgba(15, 23, 42, 0.85); padding: 8px 12px; border-radius: 30px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 9999;
+      background: rgba(15, 23, 42, 0.92); padding: 8px 12px; border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
     .nav-btn {
-      background: #334155; color: #fff; border: none; padding: 8px 14px;
+      background: #334155; color: #fff; border: none; padding: 9px 14px;
       border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer;
+      white-space: nowrap;
     }
     .nav-btn.active { background: #0284c7; box-shadow: 0 0 8px #38bdf8; }
 
-    /* Kartu Pop-Up Penjelasan Hukum */
     #info-modal {
       display: none; position: fixed; top: 50%; left: 50%;
-      transform: translate(-50%, -50%); width: 85%; max-width: 380px;
+      transform: translate(-50%, -50%); width: 88%; max-width: 380px;
       background: #ffffff; color: #1e293b; border-radius: 14px;
-      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); z-index: 20;
+      padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 10000;
     }
     #info-modal h3 { margin: 0 0 8px; font-size: 16px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
     #info-modal p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: #334155; }
@@ -48,106 +49,88 @@
 </head>
 <body>
 
-  <!-- Petunjuk Singkat -->
   <div id="header">
     <h1 id="scene-title">SCENE 1: Pembentukan Kontrak (Pasal 1320 & 1338 KUHPer)</h1>
     <p>Arahkan kamera ke Marker HIRO, lalu ketuk objek 3D untuk membaca fakta hukum.</p>
   </div>
 
-  <!-- Pop-up Modal Detail Fakta -->
   <div id="info-modal">
     <h3 id="modal-title">Judul Fakta</h3>
     <p id="modal-desc">Isi deskripsi hukum...</p>
     <button id="close-btn" onclick="closeModal()">Tutup Analisis</button>
   </div>
 
-  <!-- Tombol Pindah Scene -->
   <div id="nav-bar">
     <button class="nav-btn active" id="btn-1" onclick="switchScene(1)">1. Kontrak</button>
     <button class="nav-btn" id="btn-2" onclick="switchScene(2)">2. Wanprestasi</button>
     <button class="nav-btn" id="btn-3" onclick="switchScene(3)">3. Opsi Hukum</button>
   </div>
 
-  <!-- Kanvas AR -->
-  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" vr-mode-ui="enabled: false">
-    <!-- Kamera dengan Kursor Sentuh (Touch/Click) -->
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true;">
     
       <a-cursor raycaster="objects: .clickable" fuse="false" material="opacity: 0"></a-cursor>
     
 
-    <!-- Marker HIRO -->
     <a-marker preset="hiro">
+      <!-- SCENE 1 -->
       
-      <!-- ==================== SCENE 1: PEMBENTUKAN KONTRAK ==================== -->
-      
-        <!-- Alas Meja -->
         <a-box position="0 0.05 0" width="2.2" height="0.1" depth="1.6" color="#1e293b"></a-box>
         
-        <!-- Subjek 1: PT Maju Jaya (Silinder Biru) -->
         <a-cylinder class="clickable" position="-0.65 0.45 -0.3" radius="0.2" height="0.7" color="#0284c7"
           onclick="showInfo('Subjek 1: PT Maju Jaya (Pemberi Sewa)', 'Diwakili Bpk. Andi selaku Direktur Utama berdasarkan Akta Pendirian sah. Menawarkan sewa ruko 2 lantai selama 3 tahun dengan nilai Rp150.000.000.')">
           <a-text value="PT Maju Jaya\n(Ketuk)" align="center" position="0 0.55 0" scale="0.6 0.6 0.6" color="#fff"></a-text>
         </a-cylinder>
 
-        <!-- Subjek 2: Sdr. Riko (Silinder Hijau) -->
         <a-cylinder class="clickable" position="0.65 0.45 -0.3" radius="0.2" height="0.7" color="#10b981"
           onclick="showInfo('Subjek 2: Sdr. Riko (Penyewa - 19 Thn)', 'Mahasiswa berusia 19 tahun (lahir 2007). Menandatangani kontrak usaha kafe tanpa pendampingan orang tua/wali. (Uji Syarat Kecakapan Pasal 1320 ke-2 KUHPerdata!)')">
           <a-text value="Sdr. Riko\n(Ketuk)" align="center" position="0 0.55 0" scale="0.6 0.6 0.6" color="#fff"></a-text>
         </a-cylinder>
 
-        <!-- Dokumen Kontrak (Kotak Kuning di Tengah) -->
         <a-box class="clickable" position="0 0.25 0.3" width="0.6" height="0.25" depth="0.45" color="#f59e0b"
           onclick="showInfo('Pasal 5 Kontrak (Klausul Penyitaan)', 'Isi Klausul: Apabila Penyewa terlambat membayar >7 hari, Pemilik Ruko berhak menyita seluruh peralatan kafe secara sepihak tanpa putusan pengadilan. (Uji Asas Kebebasan Berkontrak vs Larangan Eigenrichting!)')">
           <a-text value="Pasal 5\nKontrak" align="center" position="0 0.3 0" scale="0.55 0.55 0.55" color="#fff"></a-text>
         </a-box>
       
 
-      <!-- ==================== SCENE 2: PELAKSANAAN & WANPRESTASI ==================== -->
+      <!-- SCENE 2 -->
       
         <a-box position="0 0.05 0" width="2.2" height="0.1" depth="1.6" color="#31102f"></a-box>
 
-        <!-- Fakta 1: Keterlambatan (Bola Merah) -->
         <a-sphere class="clickable" position="-0.65 0.45 0" radius="0.28" color="#ef4444"
           onclick="showInfo('Fakta 1: Telat Bayar & Omzet Turun', 'Jatuh tempo Termin II: 10 Oktober. Hingga 25 November Riko baru bayar 30% karena omzet turun. Apakah turunnya omzet termasuk Overmacht atau Wanprestasi?')">
           <a-text value="Telat Bayar\n(Ketuk)" align="center" position="0 0.45 0" scale="0.6 0.6 0.6" color="#fff"></a-text>
         </a-sphere>
 
-        <!-- Fakta 2: Atap Bocor (Prisma/Kerucut Oranye) -->
         <a-cone class="clickable" position="0 0.48 -0.2" radius-bottom="0.3" height="0.6" color="#f97316"
           onclick="showInfo('Fakta 2: Atap Ruko Lapuk & Bocor', '15 Oktober hujan merusak atap ruko yang sudah lapuk hingga merusak mesin kopi Riko. PT Maju Jaya mengabaikan permintaan perbaikan (Pasal 1550-1551 KUHPer).')">
           <a-text value="Atap Rusak\n(Ketuk)" align="center" position="0 0.45 0" scale="0.6 0.6 0.6" color="#fff"></a-text>
         </a-cone>
 
-        <!-- Fakta 3: Somasi (Kubus Ungu) -->
         <a-box class="clickable" position="0.65 0.4 0.1" width="0.45" height="0.45" depth="0.45" color="#8b5cf6"
           onclick="showInfo('Fakta 3: Somasi Resmi (Pasal 1238)', 'PT Maju Jaya telah mengirimkan Somasi I (1 Nov) dan Somasi II (10 Nov) menuntut pelunasan penuh, namun tidak dibalas tertulis oleh Riko.')">
           <a-text value="Somasi I & II\n(Ketuk)" align="center" position="0 0.42 0" scale="0.6 0.6 0.6" color="#fff"></a-text>
         </a-box>
       
 
-      <!-- ==================== SCENE 3: OPSI AKIBAT HUKUM ==================== -->
+      <!-- SCENE 3 -->
       
         <a-box position="0 0.05 0" width="2.4" height="0.1" depth="1.6" color="#0f172a"></a-box>
 
-        <!-- Opsi A -->
         <a-box class="clickable" position="-0.75 0.45 0" width="0.55" height="0.6" depth="0.3" color="#dc2626"
           onclick="showInfo('Opsi A: Pembatalan Kontrak (Ps. 1267)', 'PT Maju Jaya menuntut pembatalan perjanjian melalui hakim disertai pengosongan ruko dan tuntutan ganti rugi.')">
           <a-text value="OPSI A\nPembatalan" align="center" position="0 0.5 0" scale="0.55 0.55 0.55" color="#fff"></a-text>
         </a-box>
 
-        <!-- Opsi B -->
         <a-box class="clickable" position="0 0.45 0" width="0.55" height="0.6" depth="0.3" color="#eab308"
           onclick="showInfo('Opsi B: Pemenuhan + Ganti Rugi', 'Perjanjian tetap dilanjutkan, tetapi Sdr. Riko wajib melunasi sisa sewa 70% ditambah bunga moratoir dan biaya penagihan.')">
           <a-text value="OPSI B\nPemenuhan" align="center" position="0 0.5 0" scale="0.55 0.55 0.55" color="#fff"></a-text>
         </a-box>
 
-        <!-- Opsi C -->
         <a-box class="clickable" position="0.75 0.45 0" width="0.55" height="0.6" depth="0.3" color="#2563eb"
           onclick="showInfo('Opsi C: Exceptio Non Adimpleti Contractus', 'Sdr. Riko mengajukan tangkisan menolak bayar penuh karena PT Maju Jaya lebih dulu lalai menyerahkan ruko dalam keadaan terpelihara (Pasal 1550 KUHPer).')">
           <a-text value="OPSI C\nTangkisan" align="center" position="0 0.5 0" scale="0.55 0.55 0.55" color="#fff"></a-text>
         </a-box>
       
-
     </a-marker>
   </a-scene>
 
